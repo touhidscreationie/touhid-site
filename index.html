@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOUHID'S CREATION IE</title>
+<style>
+:root{--bg:#050505;--card:#0d130e;--g:#22ff6a;--gb:#1f7a3a;--y:#f5c518;--r:#e5252a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#fff;font-family:'Noto Sans Bengali',system-ui,sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 14px;background:#000d;backdrop-filter:blur(8px);border-bottom:1px solid var(--gb)}
+.logo{color:var(--g);font-weight:800;white-space:nowrap}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap;font-size:14px}
+nav a:hover,nav a:focus-visible{color:var(--g);outline:1px solid var(--gb)}
+section{max-width:960px;margin:0 auto;padding:28px 16px}
+h1{margin:0;font-size:clamp(26px,6vw,44px);color:var(--g);text-shadow:0 0 18px #22ff6a66}
+h2{color:var(--g);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--gb);border-radius:14px;padding:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.btn{display:inline-block;background:var(--y);color:#000;border:0;border-radius:10px;padding:10px 16px;font:700 15px inherit;cursor:pointer;text-decoration:none}
+.btn.o{background:none;color:var(--y);border:1px solid var(--y)}
+.btn:focus-visible{outline:2px solid #fff}
+.hero{text-align:center}.hero svg{width:100%;max-width:760px;height:auto;margin:10px auto;display:block}
+.hero p{margin:6px 0 14px;color:#cfd}
+.big{font-size:32px;color:var(--y);font-weight:800;margin:0}
+.dates p{margin:4px 0}.dates b{color:var(--g)}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--gb);background:#000;color:#fff;font-size:18px}
+.res{background:#000;border:1px dashed var(--gb);border-radius:10px;padding:10px;margin:8px 0;min-height:44px;word-break:break-word}
+.res small{color:var(--g);display:block}
+#top{position:fixed;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;border:2px solid #fff3;background:var(--r);color:#fff;font-size:26px;cursor:pointer;box-shadow:0 4px 16px #e5252a66;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+#top.on{opacity:1;pointer-events:auto}
+footer{text-align:center;padding:20px;color:#888;border-top:1px solid var(--gb)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+.chip{background:#000;color:#fff;border:1px solid var(--gb);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
+.chip.sel{border-color:var(--y);color:var(--y);background:#1a1500}
+select{width:100%;margin-top:8px;padding:12px;border-radius:10px;border:1px solid var(--gb);background:#000;color:#fff;font-size:16px}
+.pt{width:100%;border-collapse:collapse}.pt th{color:var(--g);text-align:left}.pt td,.pt th{padding:8px 6px;border-bottom:1px solid #123}
+.pt tr.nx{background:#1a1500;outline:1px solid var(--y)}.pt tr.cu td:first-child{color:var(--g);font-weight:700}
+.star{float:right;background:none;border:0;color:var(--y);font-size:22px;cursor:pointer}
+/* hero animation */
+.aura{opacity:.25;animation:aura 3s ease-in-out infinite}
+.ln rect,.rp rect{transform-box:fill-box;transform-origin:left center;animation:type 5s ease-in-out infinite}
+.fl{animation:bob 3.5s ease-in-out infinite}.fl.b{animation-delay:-1.7s}
+.hl,.hr{animation:tap .5s ease-in-out infinite}.hr{animation-delay:.25s}
+.head{transform-box:fill-box;transform-origin:center bottom;animation:nod 5s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.ks rect{fill:#2b4a30;animation:key 1.4s infinite}
+.dot{animation:drift 5s ease-in-out infinite}.cur{animation:cur 1s steps(1) infinite}
+@keyframes type{0%{transform:scaleX(0)}35%,80%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes aura{50%{opacity:.55}}
+@keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes tap{50%{transform:translateY(5px)}}
+@keyframes nod{50%{transform:rotate(1.6deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes key{50%{fill:#22ff6a}}
+@keyframes drift{50%{transform:translate(6px,-14px)}}
+@keyframes cur{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><span class="logo">TOUHID'S CREATION IE</span>
+<nav><a href="#home">Home</a><a href="#recharge">Recharge</a><a href="#services">Services</a><a href="#sites">Official Sites</a><a href="#tools">Tools</a><a href="#clock">Clock &amp; Date</a><a href="#prayer">Prayer Times</a><a href="#contact">Contact</a></nav></header>
+
+<section id="home" class="hero">
+<h1>TOUHID'S CREATION IE</h1>
+<p>স্মার্ট ডিজিটাল সার্ভিস — PDF, CV, টাইপিং ও আরও অনেক কিছু</p>
+<svg viewBox="0 0 1063 724" role="img" aria-label="কম্পিউটারে কাজ করছেন একজন ডেভেলপার">
+<defs><filter id="gl"><feGaussianBlur stdDeviation="16"/></filter></defs>
+<rect class="aura" x="268" y="163" width="545" height="300" rx="24" fill="#22ff6a" filter="url(#gl)"/>
+<rect x="268" y="163" width="545" height="300" rx="24" fill="#0a0a0a" stroke="#1f7a3a" stroke-width="3"/>
+<rect x="287" y="181" width="507" height="263" rx="18" fill="#12301a"/>
+<g class="ln" fill="#17803a">
+<rect x="303" y="197" width="155" height="16" rx="8" fill="#22b455"/>
+<rect x="303" y="224" width="292" height="12" rx="6"/><rect x="303" y="247" width="253" height="12" rx="6"/>
+<rect x="303" y="271" width="210" height="12" rx="6"/><rect x="303" y="294" width="310" height="12" rx="6"/>
+<rect x="303" y="318" width="160" height="12" rx="6"/><rect x="303" y="341" width="170" height="12" rx="6"/>
+<rect x="303" y="364" width="165" height="12" rx="6"/></g>
+<rect class="cur" x="464" y="197" width="6" height="16" fill="#aaffc8"/>
+<rect x="638" y="197" width="140" height="232" rx="12" fill="#14391f"/>
+<g class="rp" fill="#17803a"><rect x="650" y="212" width="117" height="12" rx="6"/><rect x="650" y="236" width="78" height="38" rx="8" fill="#1d4a28"/>
+<rect x="650" y="287" width="97" height="11" rx="5"/><rect x="650" y="310" width="87" height="11" rx="5"/>
+<rect x="650" y="333" width="107" height="11" rx="5"/><rect x="650" y="357" width="68" height="11" rx="5"/></g>
+<rect x="190" y="508" width="700" height="36" rx="10" fill="#1f3d22"/>
+<rect x="229" y="540" width="20" height="116" rx="6" fill="#1b3320"/><rect x="833" y="540" width="20" height="116" rx="6" fill="#1b3320"/>
+<rect x="472" y="434" width="137" height="82" rx="14" fill="#1d3a22"/>
+<rect x="525" y="408" width="30" height="36" rx="8" fill="#b8921f"/>
+<rect x="405" y="470" width="95" height="28" rx="14" fill="#b8921f" transform="rotate(-14 452 484)"/>
+<rect x="580" y="470" width="95" height="28" rx="14" fill="#b8921f" transform="rotate(14 628 484)"/>
+<g class="head"><circle cx="540" cy="346" r="74" fill="#c9a227"/>
+<path d="M492 372Q540 432 590 372Q560 402 540 402Q520 402 492 372Z" fill="#a97f1b"/>
+<path d="M466 338Q470 270 540 268Q612 270 614 338Q540 316 466 338Z" fill="#141a33"/>
+<path d="M472 322Q540 262 610 322" fill="none" stroke="#fff" stroke-width="4"/>
+<g fill="none" stroke="#22e060" stroke-width="3"><rect x="490" y="346" width="40" height="25" rx="9"/><rect x="550" y="346" width="40" height="25" rx="9"/><path d="M530 356H550"/></g>
+<ellipse class="eye" cx="511" cy="357" rx="7" ry="8" fill="#2a1a05"/><ellipse class="eye" cx="569" cy="357" rx="7" ry="8" fill="#2a1a05"/>
+<path d="M522 386Q540 396 558 386" fill="none" stroke="#6b4a0a" stroke-width="3" stroke-linecap="round"/></g>
+<rect x="385" y="512" width="311" height="44" rx="8" fill="#14261a"/><g class="ks" id="ks"></g>
+<g class="hl"><rect x="402" y="486" width="62" height="30" rx="14" fill="#c9a227"/></g>
+<g class="hr"><rect x="617" y="486" width="62" height="30" rx="14" fill="#c9a227"/></g>
+<rect x="716" y="502" width="54" height="78" rx="26" fill="#0d1a10"/><circle cx="727" cy="516" r="9" fill="#22b455"/>
+<g transform="translate(180 182)"><g class="fl"><rect width="58" height="73" rx="6" fill="#b83a3a"/><text x="8" y="19" font-size="12" font-weight="700" fill="#ffd0d0" font-family="sans-serif">PDF</text><rect x="7" y="27" width="46" height="5" rx="2" fill="#ffffff88"/><rect x="7" y="38" width="32" height="5" rx="2" fill="#ffffff88"/></g></g>
+<g transform="translate(842 182)"><g class="fl b"><rect width="58" height="73" rx="6" fill="#2f5fc0"/><text x="10" y="19" font-size="12" font-weight="700" fill="#cfe0ff" font-family="sans-serif">CV</text><rect x="7" y="27" width="46" height="5" rx="2" fill="#ffffff88"/><rect x="7" y="38" width="32" height="5" rx="2" fill="#ffffff88"/><rect x="7" y="49" width="36" height="5" rx="2" fill="#ffffff88"/></g></g>
+<circle class="dot" cx="248" cy="205" r="8" fill="#17803a"/><circle class="dot" cx="209" cy="369" r="10" fill="#1f7a3a" style="animation-delay:-2s"/>
+<circle class="dot" cx="871" cy="330" r="6" fill="#17a04a" style="animation-delay:-1s"/><circle class="dot" cx="832" cy="222" r="5" fill="#8a6a10" style="animation-delay:-3s"/>
+</svg>
+<a class="btn" href="#services">সার্ভিস দেখুন</a> <a class="btn o" id="wa1" href="#contact" hidden>WhatsApp</a>
+</section>
+
+<section id="services"><h2>সার্ভিস</h2><div class="grid" id="sv"></div></section>
+
+<section id="recharge" hidden><h2>মোবাইল রিচার্জ অর্ডার</h2><div class="card">
+<b>অপারেটর</b><div class="chips" id="ops"></div>
+<div class="chips"><label><input type="radio" name="rt" value="Prepaid" checked> প্রিপেইড</label><label><input type="radio" name="rt" value="Postpaid"> পোস্টপেইড</label></div>
+<input id="rn" inputmode="numeric" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" aria-label="মোবাইল নম্বর">
+<b>পরিমাণ</b><div class="chips" id="am"></div>
+<input id="ra" inputmode="numeric" placeholder="অথবা কাস্টম পরিমাণ (টাকা)" aria-label="কাস্টম পরিমাণ">
+<p id="re" style="color:var(--y)" role="status"></p><button class="btn" id="rb">WhatsApp-এ অর্ডার পাঠান</button>
+<p><small style="color:#888">এখানে সরাসরি রিচার্জ হয় না। এটি শুধু অর্ডার; WhatsApp-এ নিশ্চিত হওয়ার পর রিচার্জ করা হবে।</small></p></div></section>
+
+<section id="sites" hidden><h2>বাংলাদেশের অফিসিয়াল ওয়েবসাইট</h2>
+<div class="card" style="margin-bottom:12px"><input id="sq" placeholder="খুঁজুন (নাম বা বিষয়)" aria-label="খুঁজুন"><select id="sc" aria-label="ক্যাটাগরি"></select></div>
+<div class="grid" id="sl"></div></section>
+
+<section id="tools"><h2>Number to Words &amp; Taka</h2><div class="card">
+<input id="num" inputmode="decimal" placeholder="সংখ্যা লিখুন, যেমন ১২৫০০০ বা 125000.50" aria-label="সংখ্যা">
+<div class="res"><small>English Words</small><span id="w1"></span></div>
+<div class="res"><small>Taka Words</small><span id="w2"></span></div>
+<button class="btn" data-c="w1">Copy Words</button> <button class="btn" data-c="w2">Copy Taka</button> <button class="btn o" id="clr">Clear</button>
+</div></section>
+
+<section id="clock"><h2>Clock &amp; Date</h2><div class="card dates">
+<p class="big" id="tm">--:--</p>
+<p><b>বাংলা:</b> <span id="bn"></span></p><p><b>English:</b> <span id="en"></span></p><p><b>আরবি:</b> <span id="hj"></span></p>
+<small style="color:#888">বাংলাদেশ সময় (Asia/Dhaka)। হিজরি তারিখ গণনাভিত্তিক; চাঁদ দেখার ভিত্তিতে ±১ দিন হতে পারে (Admin থেকে সমন্বয় করা যায়)।</small>
+</div></section>
+
+<section id="prayer" hidden><h2>নামাজের সময়সূচি</h2><div class="card">
+<p class="big" id="pc2">--</p><p id="pn" style="margin:0"></p><p id="pcity" style="color:#aaa;margin:2px 0 10px"></p>
+<table class="pt"><thead><tr><th>ওয়াক্ত</th><th>শুরু</th><th>শেষ</th></tr></thead><tbody id="pt"></tbody></table>
+<small style="color:#888">গণনা: University of Islamic Sciences, Karachi (ফজর ও ইশা ১৮°), আসর হানাফি। সূর্যের অবস্থান থেকে গণনা করা সময়, তাই স্থানীয় মসজিদ বা ইসলামিক ফাউন্ডেশনের সময়ের সঙ্গে ১–৩ মিনিট ফারাক হতে পারে (Admin থেকে মিনিট সমন্বয় করা যায়)। তাহাজ্জুদ = রাতের শেষ তৃতীয়াংশ। সূর্যোদয়ের শেষ সময় = নামাজ নিষিদ্ধ সময়ের শেষ। ইশরাক = সূর্যোদয়ের ১৫ মিনিট পর থেকে; চাশত = সূর্যোদয়ের ১ ঘণ্টা পর থেকে যোহরের প্রায় ১০ মিনিট আগে পর্যন্ত (প্রচলিত গণনা, আলেমভেদে সামান্য ভিন্নতা আছে)।</small></div></section>
+
+<section id="contact"><h2>যোগাযোগ</h2><div class="card"><p id="cm">যোগাযোগের নম্বর Admin Panel থেকে সেট করা হবে।</p><a class="btn" id="wa2" hidden>WhatsApp-এ মেসেজ করুন</a></div></section>
+<footer>© TOUHID'S CREATION IE · <a href="/admin.html" style="color:#888">Admin</a></footer>
+<button id="top" aria-label="উপরে যান">↑</button>
+
+<script>
+const $=s=>document.querySelector(s);
+//<conv>
+const O='Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen'.split(' '),T='_ _ Twenty Thirty Forty Fifty Sixty Seventy Eighty Ninety'.split(' ');
+const h3=n=>{const r=[];if(n>99){r.push(O[Math.floor(n/100)],'Hundred');n%=100}if(n>19){r.push(T[Math.floor(n/10)]);n%=10}if(n)r.push(O[n]);return r.join(' ')};
+const S3=['','Thousand','Million','Billion','Trillion','Quadrillion','Quintillion','Sextillion','Septillion','Octillion','Nonillion','Decillion'];
+function west(n){if(n===0n)return'Zero';const p=[];let i=0;while(n>0n){const c=Number(n%1000n);if(c)p.unshift(h3(c)+(S3[i]?' '+S3[i]:''));n/=1000n;i++}return p.join(' ')}
+const U=[[10000000n,'Crore'],[100000n,'Lakh'],[1000n,'Thousand'],[100n,'Hundred']];
+function ind(n){if(n<100n)return h3(Number(n));for(const[v,w]of U)if(n>=v){const r=n%v;return ind(n/v)+' '+w+(r?' '+ind(r):'')}}
+function conv(raw){let s=raw.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s৳]/g,'').replace(/[।]/g,'.');
+if(!s)return null;if(!/^\d*\.?\d*$/.test(s)||s==='.')return{err:'শুধু সংখ্যা লিখুন'};
+let[a='0',f='']=s.split('.');a=a||'0';a=a.replace(/^0+(?=\d)/,'');if(a.length>36)return{err:'সর্বোচ্চ ৩৬ digit'};
+const n=BigInt(a),p=Number((f+'00').slice(0,2));
+const w1=(n===0n&&f===''?'Zero':west(n))+(f?' Point '+[...f].map(d=>O[+d]).join(' '):'');
+let t=[];if(n>0n||p===0)t.push((n===0n?'Zero':ind(n))+' Taka');if(p>0)t.push((n>0n?'and ':'')+h3(p)+' Paisa');
+return{w1,w2:t.join(' ')+' Only'}}
+function bnDate(y,m,d){const L=Date.UTC(y,m-1,d);let sy=y;if(L<Date.UTC(y,3,14))sy--;
+const days=Math.round((L-Date.UTC(sy,3,14))/864e5),yy=sy+1,leap=(yy%4==0&&yy%100!=0)||yy%400==0;
+const M=[31,31,31,31,31,30,30,30,30,30,leap?31:30,30],N='বৈশাখ জ্যৈষ্ঠ আষাঢ় শ্রাবণ ভাদ্র আশ্বিন কার্তিক অগ্রহায়ণ পৌষ মাঘ ফাল্গুন চৈত্র'.split(' ');
+let r=days,i=0;while(r>=M[i]){r-=M[i];i++}return{d:r+1,m:N[i],y:sy-593}}
+//</conv>
+const bd=n=>n.toLocaleString('bn-BD',{useGrouping:false});
+const fm=(o,l,c='')=>new Intl.DateTimeFormat(l+c,{timeZone:'Asia/Dhaka',...o});
+let S={whatsapp:'',clock:true,converter:true,hijriOffset:0,recharge:{on:false},directory:{on:false},prayer:{on:false}},timer,SITES=[];
+function tick(){const n=new Date(),p=Object.fromEntries(fm({year:'numeric',month:'numeric',day:'numeric'},'en-CA').formatToParts(n).map(x=>[x.type,+x.value]));
+$('#tm').textContent=fm({hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true},'bn-BD').format(n);
+$('#en').textContent=fm({weekday:'long',day:'numeric',month:'long',year:'numeric'},'en-GB').format(n);
+const b=bnDate(p.year,p.month,p.day);$('#bn').textContent=`${bd(b.d)} ${b.m} ${bd(b.y)} বঙ্গাব্দ`;
+const hp=Object.fromEntries(fm({day:'numeric',month:'long',year:'numeric'},'bn-BD','-u-ca-islamic-umalqura').formatToParts(new Date(+n+(+S.hijriOffset||0)*864e5)).map(x=>[x.type,x.value]));
+$('#hj').textContent=`${hp.day} ${hp.month} ${hp.year} হিজরি`}
+function init(V){
+const g=$('#sv');g.textContent='';
+if(!V.length){g.innerHTML='<div class="card">শীঘ্রই সার্ভিস যুক্ত হবে।</div>'}
+V.forEach(x=>{const c=document.createElement('div'),t=document.createElement('b'),d=document.createElement('p');c.className='card';t.textContent=x.title;t.style.color='var(--y)';d.textContent=x.desc;c.append(t,d);g.append(c)});
+const w=(S.whatsapp||'').replace(/\D/g,'');
+['#wa1','#wa2'].forEach(s=>{const a=$(s);if(w){a.href='https://wa.me/'+w;a.target='_blank';a.rel='noopener';a.hidden=false}});
+if(w)$('#cm').textContent='সার্ভিস সম্পর্কে জানতে বা অর্ডার দিতে WhatsApp-এ মেসেজ করুন।';
+[['recharge',S.recharge.on],['sites',S.directory.on],['tools',S.converter!==false],['clock',S.clock!==false],['prayer',S.prayer.on]].forEach(([id,on])=>{$('#'+id).hidden=!on;const a=document.querySelector('nav a[href="#'+id+'"]');if(a)a.hidden=!on});
+initRecharge();initSites();clearInterval(timer);
+if(S.clock!==false||S.prayer.on){loop();timer=setInterval(loop,1000)}}
+function loop(){const n=new Date();if(S.clock!==false)tick();if(S.prayer.on)pray(n)}
+fetch('/.netlify/functions/data').then(r=>r.ok?r.json():Promise.reject()).then(d=>{S={...S,...d.settings};SITES=d.sites||[];init(d.services||[])}).catch(()=>init([]));
+//<new>
+const CATS=['সরকারি ও জাতীয়','শিক্ষা ও শিক্ষা বোর্ড','মাদ্রাসা ও শিক্ষা প্রতিষ্ঠান','সরকারি চাকরি ও নিয়োগ','NID, জন্ম নিবন্ধন ও পাসপোর্ট','ভূমি ও নাগরিক সেবা','ব্যাংক ও আর্থিক প্রতিষ্ঠান','স্বাস্থ্য ও হাসপাতাল','আইন ও বিচার','বিদ্যুৎ, গ্যাস ও অন্যান্য সেবা','জরুরি সেবা','অন্যান্য গুরুত্বপূর্ণ ওয়েবসাইট'];
+const bdig=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),toA=s=>String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+// recharge
+const OPS={gp:'গ্রামীণফোন',robi:'রবি',bl:'বাংলালিংক',airtel:'এয়ারটেল',teletalk:'টেলিটক'};let rs={op:'',amt:0};
+function chips(el,items,cb){el.textContent='';items.forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.onclick=()=>{cb(v);[...el.children].forEach(c=>c.classList.toggle('sel',c===b))};el.append(b)})}
+function initRecharge(){const R=S.recharge;if(!R.on)return;
+chips($('#ops'),Object.keys(OPS).filter(k=>R.ops[k]).map(k=>[k,OPS[k]]),v=>rs.op=v);
+chips($('#am'),R.amounts.map(a=>[a,'৳'+bdig(a)]),v=>{rs.amt=v;$('#ra').value=''});
+$('#ra').oninput=()=>{rs.amt=+toA($('#ra').value)||0;document.querySelectorAll('#am .chip').forEach(c=>c.classList.remove('sel'))};
+$('#rb').onclick=order}
+function order(){const R=S.recharge,w=(S.whatsapp||'').replace(/\D/g,''),num=toA($('#rn').value).replace(/\D/g,'').replace(/^88/,''),ty=document.querySelector('[name=rt]:checked').value;
+const bad=!w?'অর্ডার পাঠানোর WhatsApp নম্বর এখনো সেট করা হয়নি।':!rs.op?'অপারেটর নির্বাচন করুন।':!/^01[3-9]\d{8}$/.test(num)?'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।':!(rs.amt>=R.min&&rs.amt<=R.max)?`পরিমাণ ৳${bdig(R.min)} থেকে ৳${bdig(R.max)}-এর মধ্যে হতে হবে।`:'';
+$('#re').textContent=bad;if(bad)return;
+const m=`রিচার্জ অর্ডার\nঅপারেটর: ${OPS[rs.op]}\nধরন: ${ty}\nনম্বর: ${num}\nপরিমাণ: ${rs.amt} টাকা`;
+open('https://wa.me/'+w+'?text='+encodeURIComponent(m),'_blank','noopener');
+$('#re').textContent='WhatsApp খোলা হয়েছে। সেখানে Send চাপলে অর্ডার পৌঁছাবে; রিচার্জ নিশ্চিত হলে আমরা জানাব।'}
+// directory
+let fav=[];try{fav=JSON.parse(localStorage.getItem('fav')||'[]')}catch{}
+function initSites(){if(!S.directory.on)return;$('#sc').innerHTML='<option value="all">সব ক্যাটাগরি</option><option value="fav">★ প্রিয়</option>'+CATS.map((c,i)=>`<option value="${i}">${c}</option>`).join('');$('#sq').oninput=$('#sc').onchange=renderSites;renderSites()}
+function renderSites(){const box=$('#sl'),q=$('#sq').value.trim().toLowerCase(),c=$('#sc').value;box.textContent='';
+const L=SITES.filter(x=>/^https?:\/\//i.test(x.url)&&(c==='all'||(c==='fav'?fav.includes(x.id):x.cat==c))&&(!q||(x.name+' '+x.desc+' '+x.url).toLowerCase().includes(q)));
+if(!L.length)box.textContent='কিছু পাওয়া যায়নি।';
+L.forEach(x=>{const d=document.createElement('div'),t=document.createElement('b'),p=document.createElement('p'),a=document.createElement('a'),s=document.createElement('button');
+d.className='card';t.textContent=x.name;t.style.color='var(--y)';p.textContent=(CATS[x.cat]||'')+' — '+x.desc;
+a.className='btn';a.textContent='Visit Website';a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';
+s.className='star';s.setAttribute('aria-label','প্রিয়');s.textContent=fav.includes(x.id)?'★':'☆';
+s.onclick=()=>{fav=fav.includes(x.id)?fav.filter(i=>i!==x.id):[...fav,x.id];try{localStorage.setItem('fav',JSON.stringify(fav))}catch{}renderSites()};
+d.append(s,t,p,a);box.append(d)})}
+//</new>
+//<pray>
+const rad=Math.PI/180,sn=a=>Math.sin(a*rad),cs=a=>Math.cos(a*rad);
+function sunp(jd){const D=jd-2451545,g=(357.529+.98560028*D)%360,q=(280.459+.98564736*D)%360,L=(q+1.915*sn(g)+.02*sn(2*g))%360,e=23.439-4e-7*D,RA=((Math.atan2(cs(e)*sn(L),cs(L))/rad/15)%24+24)%24;return{d:Math.asin(sn(e)*sn(L))/rad,t:((q/15-RA+12)%24+24)%24-12}}
+function jdn(y,m,d){if(m<3){y--;m+=12}const A=Math.floor(y/100);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+2-A+Math.floor(A/4)-1524.5}
+function pt([y,m,d],P){const s=sunp(jdn(y,m,d)-P.lng/360+.5),n=12+6-P.lng/15-s.t,T=a=>Math.acos((-sn(a)-sn(s.d)*sn(P.lat))/(cs(s.d)*cs(P.lat)))/rad/15,A=-Math.atan(1/(2+Math.tan(Math.abs(P.lat-s.d)*rad)))/rad,j=P.adj||{},f=k=>(+j[k]||0)/60;
+return{fajr:n-T(18)+f('fajr'),sunrise:n-T(.833)+f('sunrise'),noon:n,dhuhr:n+1/60+f('dhuhr'),asr:n+T(A)+f('asr'),maghrib:n+T(.833)+f('maghrib'),isha:n+T(18)+f('isha')}}
+function sched(Y,Z,M){const th=(m,f)=>m+(f-m)*2/3;return{R:[[th(Y.maghrib-24,Z.fajr),Z.fajr],[Z.fajr,Z.sunrise],[Z.sunrise,Z.sunrise+.25],[Z.sunrise+.25,Z.sunrise+1],[Z.sunrise+1,Z.noon-1/6],[Z.dhuhr,Z.asr],[Z.asr,Z.maghrib],[Z.maghrib,Z.isha],[Z.isha,M.fajr+24]],tom:th(Z.maghrib,M.fajr+24)}}
+//</pray>
+const PN=['তাহাজ্জুদ','ফজর','সূর্যোদয়','ইশরাক','চাশত / দুহা','যোহর','আসর','মাগরিব','ইশা'];
+const fh=h=>{h=((h%24)+24)%24;let m=Math.round(h*60);const H=Math.floor(m/60)%24;m%=60;return bdig((H%12||12)+':'+String(m).padStart(2,'0'))+(H<12?' AM':' PM')};
+function pray(n){const P=S.prayer,p=Object.fromEntries(fm({year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'},'en-CA').formatToParts(n).filter(x=>x.type!='literal').map(x=>[x.type,+x.value])),
+k=o=>{const t=new Date(Date.UTC(p.year,p.month-1,p.day+o));return[t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()]},
+{R,tom}=sched(pt(k(-1),P),pt(k(0),P),pt(k(1),P)),now=p.hour+p.minute/60+p.second/3600,tb=$('#pt');
+if(!tb.rows.length)PN.forEach(()=>{const r=tb.insertRow();r.insertCell();r.insertCell();r.insertCell()});
+let ni=R.findIndex(x=>x[0]>now),nt;if(ni<0){ni=0;nt=tom}else nt=R[ni][0];
+let ci=R.reduce((a,x,i)=>x[0]<=now?i:a,-1);if(ci<0)ci=8;
+R.forEach((x,i)=>{const r=tb.rows[i];r.cells[0].textContent=PN[i];r.cells[1].textContent=fh(x[0]);r.cells[2].textContent=fh(x[1]);r.className=i===ni?'nx':i===ci?'cu':''});
+const s=Math.max(0,Math.round((nt-now)*3600)),f2=v=>bdig(String(v).padStart(2,'0'));
+$('#pn').textContent='পরবর্তী: '+PN[ni]+' — '+fh(nt);$('#pc2').textContent=f2(Math.floor(s/3600))+':'+f2(Math.floor(s/60)%60)+':'+f2(s%60);$('#pcity').textContent=P.city}
+// animation setup
+document.querySelectorAll('.ln rect,.rp rect').forEach((r,i)=>r.style.animationDelay=i*.35+'s');
+const ks=$('#ks');for(let r=0;r<2;r++)for(let i=0;i<(r?6:10);i++){const e=document.createElementNS('http://www.w3.org/2000/svg','rect');e.setAttribute('x',394+i*28);e.setAttribute('y',519+r*17);e.setAttribute('width',r&&i==2?90:22);e.setAttribute('height',12);e.setAttribute('rx',4);e.style.animationDelay=(Math.random()*1.4).toFixed(2)+'s';ks.append(e)}
+// converter
+function run(){const r=conv($('#num').value);$('#w1').textContent=!r?'':r.err||r.w1;$('#w2').textContent=!r?'':r.err?'':r.w2}
+$('#num').addEventListener('input',run);
+$('#clr').onclick=()=>{$('#num').value='';run();$('#num').focus()};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const t=$('#'+b.dataset.c).textContent;if(!t)return;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}const o=b.textContent;b.textContent='Copied ✔';setTimeout(()=>b.textContent=o,1200)});
+// back to top
+const tp=$('#top');addEventListener('scroll',()=>tp.classList.toggle('on',scrollY>300),{passive:true});
+tp.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script></body></html>

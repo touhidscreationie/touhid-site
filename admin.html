@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin — TOUHID'S CREATION IE</title>
+<style>
+body{margin:0;background:#050505;color:#fff;font-family:'Noto Sans Bengali',system-ui,sans-serif;padding:16px}
+main{max-width:640px;margin:0 auto}h1,h2{color:#22ff6a}
+.card{background:#0d130e;border:1px solid #1f7a3a;border-radius:14px;padding:16px;margin-bottom:14px}
+input[type=text],input[type=password],input[type=number],input:not([type]){width:100%;padding:10px;border-radius:8px;border:1px solid #1f7a3a;background:#000;color:#fff;font-size:16px;margin:4px 0}
+label{display:block;margin:8px 0}.row{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin:6px 0}
+button,.b{background:#f5c518;color:#000;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0;display:inline-block}
+.d{background:#e5252a;color:#fff}#m{color:#f5c518;min-height:24px}
+select{width:100%;padding:10px;border-radius:8px;border:1px solid #1f7a3a;background:#000;color:#fff;font-size:16px;margin:4px 0}.site{border:1px solid #123;border-radius:10px;padding:8px;margin:8px 0}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Admin Panel</h1><p id="m" role="status"></p>
+<div class="card" id="L"><label>পাসওয়ার্ড<input type="password" id="pw" autocomplete="current-password"></label><button id="lg">Login</button></div>
+<div id="E" hidden>
+<div class="card"><h2>সেটিংস</h2>
+<label>WhatsApp নম্বর (দেশের কোড সহ, যেমন 8801XXXXXXXXX)<input id="wa" inputmode="numeric"></label>
+<label>হিজরি তারিখ সমন্বয় (−২ থেকে +২ দিন)<input type="number" id="off" min="-2" max="2" step="1"></label>
+<label><input type="checkbox" id="ck"> Clock &amp; Date চালু</label>
+<label><input type="checkbox" id="cv"> Number Converter চালু</label></div>
+<div class="card"><h2>সার্ভিস</h2><div id="sv"></div><button id="ad">+ নতুন সার্ভিস</button></div>
+<div class="card"><h2>রিচার্জ, নামাজের সময় ও ডিরেক্টরি</h2><div id="X"></div></div>
+<div class="card"><h2>সরকারি ওয়েবসাইট ডিরেক্টরি</h2><div id="ss"></div><button id="as">+ নতুন ওয়েবসাইট</button></div>
+<button id="sa">Save করুন</button>
+<div class="card"><h2>Backup / Restore</h2><button id="bk">Backup ডাউনলোড</button>
+<label class="b">Restore (JSON ফাইল)<input type="file" id="rs" accept="application/json" hidden></label></div>
+<button class="d" id="lo">Logout</button></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),U='/.netlify/functions/data';
+let P=sessionStorage.getItem('p')||'',D;
+const msg=t=>$('#m').textContent=t;
+const api=(m,q,b)=>fetch(U+q,{method:m,headers:{'x-admin-password':P,'content-type':'application/json'},body:b&&JSON.stringify(b)});
+async function login(){P=$('#pw').value||P;let r;try{r=await api('POST','?login=1',{})}catch{return msg('সার্ভারে সংযোগ হয়নি')}
+if(!r.ok){P='';return msg('পাসওয়ার্ড ভুল, অথবা Netlify-তে ADMIN_PASSWORD সেট করা নেই')}
+sessionStorage.setItem('p',P);D=await(await fetch(U)).json();msg('');show()}
+function show(){$('#L').hidden=true;$('#E').hidden=false;const s=D.settings,r=s.recharge,p=s.prayer;
+$('#X').innerHTML='<label><input type=checkbox id=ro> রিচার্জ সেকশন চালু</label>'+Object.keys(OPS).map(k=>`<label><input type=checkbox id=o_${k}> ${OPS[k]} চালু</label>`).join('')+'<label>রিচার্জ পরিমাণ (কমা দিয়ে, যেমন 20,50,100)<input id=ra></label><label>কাস্টম সর্বনিম্ন (৳)<input type=number id=rmn></label><label>কাস্টম সর্বোচ্চ (৳)<input type=number id=rmx></label><label><input type=checkbox id=dr> ওয়েবসাইট ডিরেক্টরি চালু</label><label><input type=checkbox id=po> নামাজের সময় চালু</label><label>Location নাম<input id=pc></label><label>Latitude<input id=pla></label><label>Longitude<input id=pln></label>'+Object.keys(AJ).map(k=>`<label>${AJ[k]} সমন্বয় (মিনিট, −৩০ থেকে +৩০)<input type=number id=a_${k}></label>`).join('');
+$('#wa').value=s.whatsapp||'';$('#off').value=s.hijriOffset||0;$('#ck').checked=s.clock!==false;$('#cv').checked=s.converter!==false;
+$('#ro').checked=r.on;Object.keys(OPS).forEach(k=>$('#o_'+k).checked=r.ops[k]!==false);$('#ra').value=r.amounts.join(',');$('#rmn').value=r.min;$('#rmx').value=r.max;
+$('#dr').checked=s.directory.on;$('#po').checked=p.on;$('#pc').value=p.city;$('#pla').value=p.lat;$('#pln').value=p.lng;Object.keys(AJ).forEach(k=>$('#a_'+k).value=p.adj[k]||0);list();slist()}
+function inp(v,p,f){const e=document.createElement('input');e.value=v||'';e.placeholder=p;e.oninput=()=>f(e.value);return e}
+function list(){const b=$('#sv');b.textContent='';D.services.forEach((x,i)=>{const r=document.createElement('div'),k=document.createElement('button');r.className='row';k.textContent='মুছুন';k.className='d';
+k.onclick=()=>{if(confirm('এই সার্ভিস মুছবেন?')){D.services.splice(i,1);list()}};r.append(inp(x.title,'নাম',v=>x.title=v),inp(x.desc,'বিবরণ',v=>x.desc=v),k);b.append(r)})}
+async function save(){D.settings={whatsapp:$('#wa').value,hijriOffset:+$('#off').value,clock:$('#ck').checked,converter:$('#cv').checked,
+recharge:{on:$('#ro').checked,ops:Object.fromEntries(Object.keys(OPS).map(k=>[k,$('#o_'+k).checked])),amounts:$('#ra').value.split(',').map(x=>+x.trim()).filter(x=>x>0),min:+$('#rmn').value,max:+$('#rmx').value},
+directory:{on:$('#dr').checked},prayer:{on:$('#po').checked,city:$('#pc').value,lat:+$('#pla').value,lng:+$('#pln').value,adj:Object.fromEntries(Object.keys(AJ).map(k=>[k,+$('#a_'+k).value||0]))}};
+const r=await api('POST','',D);msg(r.ok?'Save হয়েছে ✔':'Save ব্যর্থ — ডেটা বা Login পরীক্ষা করুন');if(r.status===401)logout()}
+function logout(){sessionStorage.removeItem('p');P='';$('#E').hidden=true;$('#L').hidden=false}
+$('#lg').onclick=login;$('#pw').onkeydown=e=>e.key==='Enter'&&login();$('#lo').onclick=logout;$('#sa').onclick=save;
+$('#ad').onclick=()=>{D.services.push({id:''+Date.now(),title:'',desc:''});list()};
+$('#bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download='backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('#rs').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.settings||!Array.isArray(j.services))throw 0;j.sites=j.sites||D.sites;j.settings={...D.settings,...j.settings};D=j;show();await save();msg('Restore ও Save সম্পন্ন ✔')}catch{msg('ফাইলটি সঠিক Backup নয়')}e.target.value=''};
+const CATS=['সরকারি ও জাতীয়','শিক্ষা ও শিক্ষা বোর্ড','মাদ্রাসা ও শিক্ষা প্রতিষ্ঠান','সরকারি চাকরি ও নিয়োগ','NID, জন্ম নিবন্ধন ও পাসপোর্ট','ভূমি ও নাগরিক সেবা','ব্যাংক ও আর্থিক প্রতিষ্ঠান','স্বাস্থ্য ও হাসপাতাল','আইন ও বিচার','বিদ্যুৎ, গ্যাস ও অন্যান্য সেবা','জরুরি সেবা','অন্যান্য গুরুত্বপূর্ণ ওয়েবসাইট'];
+const OPS={gp:'গ্রামীণফোন',robi:'রবি',bl:'বাংলালিংক',airtel:'এয়ারটেল',teletalk:'টেলিটক'},AJ={fajr:'ফজর',sunrise:'সূর্যোদয়',dhuhr:'যোহর',asr:'আসর',maghrib:'মাগরিব',isha:'ইশা'};
+function slist(){const b=$('#ss');b.textContent='';D.sites.forEach((x,i)=>{const r=document.createElement('div'),sel=document.createElement('select'),k=document.createElement('button');r.className='site';
+CATS.forEach((c,j)=>sel.add(new Option(c,j)));sel.value=x.cat;sel.onchange=()=>x.cat=+sel.value;k.textContent='মুছুন';k.className='d';
+k.onclick=()=>{if(confirm('এই ওয়েবসাইট মুছবেন?')){D.sites.splice(i,1);slist()}};
+r.append(sel,inp(x.name,'নাম',v=>x.name=v),inp(x.desc,'বিবরণ',v=>x.desc=v),inp(x.url,'https://...',v=>x.url=v),k);b.append(r)})}
+$('#as').onclick=()=>{D.sites.push({id:''+Date.now(),cat:0,name:'',desc:'',url:'https://'});slist()};
+if(P)login();
+</script></body></html>
